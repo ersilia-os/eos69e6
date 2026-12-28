@@ -1,0 +1,36 @@
+{
+  "eos_id": "eos69e6",
+  "slug": "pgmg-pharmacophore",
+  "task": "Sampling",
+  "subtask": "Generation",
+  "status": "pointers_only",
+  "caveat": "Trained on the GuacaMol training split of ChEMBL 24, minus about 1% of the molecules, not on all of ChEMBL. The structures carry no stereochemistry. The pharmacophore conditions are computed from the molecules, not from measured binding data.",
+  "licence_note": "The structures come from ChEMBL, so the ChEMBL terms are recorded. The authors' repository, which holds the file, is CC-BY-NC-SA-4.0.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "libraries": [
+    {
+      "name": "chembl24-guacamol-train",
+      "status": "pointer",
+      "dataset_role": "generative-training",
+      "dataset": "ChEMBL 24 (release 24.1), GuacaMol training split as filtered by the PGMG authors; file data/chembl24_canon_train.pickle in data.zip",
+      "n_compounds": 1259683,
+      "reason_code": "in_checkpoints",
+      "reason": "The file (64 MB, a pickled list of SMILES) is already public in the model's checkpoints, model/checkpoints/PGMG_data/, and in the authors' repository (data.zip, 26 MB), so it is linked.",
+      "dataset_url": "https://github.com/CSUBioGroup/PGMG/blob/85fb7120022dfe2edcb4b827fbfbdf67d187260c/data.zip",
+      "data_license": "CC-BY-SA-3.0",
+      "data_license_source": "https://chembl.gitbook.io/chembl-interface-documentation/about",
+      "data_license_basis": "database-terms",
+      "evidence": "Zhu et al. 2023, doi 10.1038/s41467-023-41454-9: Methods (Datasets) and Data availability; train_chembl_baseline.py; SMILES counted with pickletools in the authors' data.zip, whose three pickles are identical (git blob hashes) to those committed in ersilia-os/eos69e6 before 2026-11-03; optimizer step count in chembl_fold0_epoch32.pth (88,569 = 9 x 9,841 batches of 128), which fits this number of rows; comparison with the GuacaMol v1 files (md5 as in the GuacaMol README); release 24.1 from guacamol/data/get_data.py",
+      "confidence": "high",
+      "note": "All 1,259,683 rows (1,259,439 distinct SMILES) are the training split. 1,258,503 of them are in the GuacaMol v1 training file, which has 1,273,104 molecules; the authors do not explain the difference. The same data.zip has a validation split (78,689 rows, used to follow the training) and a test split (236,195 rows, not used to fit the weights). The tokenizer vocabulary (94 tokens) was built from the three splits together. The paper also trained a ZINC model, which is not the one shipped. The repository is also archived as Zenodo 8195825."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and provenance.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-24"
+  }
+}
